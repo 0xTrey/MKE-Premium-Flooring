@@ -6,6 +6,6 @@
     "dry-run": "wrangler deploy --config ../wrangler.preview.jsonc --dry-run --outdir ../dist/cloudflare-preview-worker --experimental-provision=false --experimental-auto-create=false"
   },
   "devDependencies": {
-    "wrangler": "4.122.0"
+    "wrangler": "4.169.1"
   }
 }
