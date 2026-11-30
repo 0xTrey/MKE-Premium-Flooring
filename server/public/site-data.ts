@@ -144,29 +144,6 @@ export async function createContactSubmission(input: ReturnType<typeof normalize
   return submission;
 }
 
-export async function listContactSubmissions() {
-  if (hasDatabase()) {
-    const pool = await getPool();
-    const result = await pool.query(
-      `
-        SELECT
-          id,
-          name,
-          phone,
-          email,
-          project_type AS "projectType",
-          location,
-          created_at AS "createdAt"
-        FROM contact_submissions
-        ORDER BY created_at DESC
-      `,
-    );
-    return result.rows as ContactSubmission[];
-  }
-
-  return memorySubmissions;
-}
-
 export async function listPhotos() {
   if (hasDatabase()) {
     try {

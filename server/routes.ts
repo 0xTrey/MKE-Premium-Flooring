@@ -15,7 +15,7 @@ import {
   handleOfficeTakeoffs,
   handleOfficeUpload,
 } from "./office/handlers";
-import { createContactSubmission, listContactSubmissions, listPhotos, normalizeContactBody, validateContactSubmission } from "./public/site-data";
+import { createContactSubmission, listPhotos, normalizeContactBody, validateContactSubmission } from "./public/site-data";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/contact", async (req, res) => {
@@ -46,20 +46,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/contact", async (_req, res) => {
-    try {
-      const submissions = await listContactSubmissions();
-      res.json({
-        success: true,
-        data: submissions,
-      });
-    } catch (error) {
-      console.error("Error fetching contact submissions:", error);
-      res.status(500).json({
-        success: false,
-        message: "Internal server error",
-      });
-    }
+  app.get("/api/contact", (_req, res) => {
+    res.set("Allow", "POST").status(405).json({
+      success: false,
+      message: "Method not allowed",
+    });
   });
 
   app.get("/api/photos", async (_req, res) => {
