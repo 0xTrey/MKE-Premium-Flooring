@@ -2757,20 +2757,11 @@ async function registerRoutes(app2) {
       });
     }
   });
-  app2.get("/api/contact", async (_req, res) => {
-    try {
-      const submissions = await listContactSubmissions();
-      res.json({
-        success: true,
-        data: submissions
-      });
-    } catch (error) {
-      console.error("Error fetching contact submissions:", error);
-      res.status(500).json({
-        success: false,
-        message: "Internal server error"
-      });
-    }
+  app2.get("/api/contact", (_req, res) => {
+    res.set("Allow", "POST").status(405).json({
+      success: false,
+      message: "Method not allowed"
+    });
   });
   app2.get("/api/photos", async (_req, res) => {
     try {
