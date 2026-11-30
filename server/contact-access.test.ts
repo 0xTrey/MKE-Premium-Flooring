@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import express from "express";
-import contactHandler from "../api/contact";
-import { registerRoutes } from "./routes";
+
+// The GET and invalid POST paths must never query a database.
+process.env.DATABASE_URL = "postgresql://test:test@127.0.0.1:1/unused";
+const { default: contactHandler } = await import("../api/contact");
+const { registerRoutes } = await import("./routes");
 
 test("Vercel contact API refuses anonymous record reads", async () => {
   const response = {
