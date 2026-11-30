@@ -1,4 +1,4 @@
-import { createContactSubmission, listContactSubmissions, normalizeContactBody, validateContactSubmission } from "../server/public/site-data";
+import { createContactSubmission, normalizeContactBody, validateContactSubmission } from "../server/public/site-data";
 
 export default async function handler(req: any, res: any) {
   if (req.method === "POST") {
@@ -29,22 +29,6 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  if (req.method === "GET") {
-    try {
-      const submissions = await listContactSubmissions();
-      return res.status(200).json({
-        success: true,
-        data: submissions,
-      });
-    } catch (error) {
-      console.error("Error fetching contact submissions:", error);
-      return res.status(500).json({
-        success: false,
-        message: "Internal server error",
-      });
-    }
-  }
-
-  res.setHeader("Allow", "GET, POST");
+  res.setHeader("Allow", "POST");
   return res.status(405).json({ success: false, message: "Method not allowed" });
 }
